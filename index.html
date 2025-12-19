@@ -1,0 +1,103 @@
+<html>
+    <head>
+        <title> Weather Station Dashboard</title>
+
+        <style>
+
+            body {
+
+                font-family: sans-serif;
+                background-color:black;
+                text-align:center;
+                padding:50px;
+                color:white;
+
+            }
+
+            .box{
+
+                background-color: rgb(144, 141, 141);
+                border-radius: 15px;
+                border:4px solid rgb(137, 211, 251);
+                padding:100px;
+                margin:10px;
+                width:200px;
+                display: inline-block;
+
+            }
+
+            .connected{
+
+                color:green;
+
+            }
+
+            .disconnected{
+
+                color:red;
+
+            }
+        
+        </style>
+
+    </head>
+
+    <body>
+        <h1> Weather Station Dashboard </h1>
+        <div id="status" class = "connected">connected</div>
+
+        <div class = "box">
+            <h2>Temperature</h2>
+
+            <p id="temp">----°C</p>
+
+        </div>
+
+        <div class = "box">
+
+            <h2>Humidity</h2>
+            <p id="hum">----%</p>
+
+        </div>
+
+        <p>Last updated: <span id="lastUpdated">---</span></p>
+
+        <script>
+
+            const API_URL = "https://022927b5-40fa-4a4e-8f87-9afd17897ca4-00-2zwdsducm8sur.picard.replit.dev:3000/data";
+            const tempEL = document.getElementById("temp");
+            const humEL = document.getElementById("hum");
+            const statusEL = document.getElementById("status");
+            const lastUpdatedEL = document.getElementById("lastUpdated");
+
+            async function getData(){
+
+                try{
+
+                    const res = await fetch(API_URL);
+                    const data = await res.json();
+
+                    tempEL.textContent = data.temperature + "°C";
+                    humEL.textContent = data.humidity + "%";
+                    statusEL.textContent = "connected";
+                    statusEL.className = "connected";
+
+                    lastUpdatedEL.textContent = new Date().toLocaleString();
+
+                } catch(err){
+
+                    statusEL.textContent = "disconnected";
+                    statusEL.className = "disconnected";
+
+                }
+
+            }
+
+            getData();
+
+            setInterval(getData, 10000);
+
+        </script>
+
+    </body>
+</html>
